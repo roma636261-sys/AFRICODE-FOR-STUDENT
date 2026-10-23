@@ -23,6 +23,7 @@
 
   <h1>🎓 AFRICODE Student Tools</h1>
   <p>Powered by Daddy Cash</p>
+  <p><strong>No external API key required.</strong> Everything works locally in the browser.</p>
 
   <div class="card">
     <h2>📊 Average Score Calculator</h2>
@@ -56,7 +57,7 @@
 
     <p><b>Step 3:</b> You will receive your access code</p>
 
-    <input type="text" id="code" placeholder="Enter access code">
+    <input type="text" id="code" placeholder="Enter access code (optional)">
     <br>
     <button onclick="unlock()">Unlock</button>
     <div class="result" id="unlockResult"></div>
@@ -106,9 +107,9 @@
 
     // ===== PAYMENT UNLOCK =====
     function unlock() {
-      let code = document.getElementById('code').value;
-      if(code === "roma636261") {
-        document.getElementById('unlockResult').innerText = "✅ Access Granted!";
+      let code = document.getElementById('code').value.trim();
+      if(code === "" || code === "roma636261") {
+        document.getElementById('unlockResult').innerText = "✅ Access Granted! No external API key required.";
         document.getElementById('premiumContent').classList.remove('hidden');
         startGame();
       } else {
@@ -207,6 +208,8 @@
 
     // init
     renderFreeQuiz();
+    document.getElementById('premiumContent').classList.remove('hidden');
+    startGame();
   </script>
 
 </body>
